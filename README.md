@@ -19,13 +19,13 @@ Browse by category. 按分类浏览。
 ### 印制类 Print
 
 
-- [Print cost calculator](print-cost-calculator.html) - Calculate printing costs. 计算印制成本。
+- [Print cost calculator](print-cost-calculator.html) - Calculate printing costs. 计算印制成本。 ([French version](print-cost-calculator-fr.html))
 - [Business card generator](business-card-generator.html) ([French version](business-card-generator-fr.html)) - Create business cards. 制作名片。
 - [Flyer generator](flyer-generator.html) ([French version](flyer-generator-fr.html)) - Create flyers. 制作传单。
 - [Paper size converter](paper-size-converter.html) ([French version](paper-size-converter-fr.html)) - Convert paper sizes. 转换纸张尺寸。
 - [Single-color icon maker](single-color-icon-maker.html) - Create single-color icons in your browser. 在浏览器中制作单色图标。
 - [Color converter](color-converter.html) ([French version](color-converter-fr.html)) - Convert colors. 转换颜色。
-- [Print resolution checker](print-checker.html) - Check if an image is sharp enough for print at a chosen size. 检查图片在所选印制尺寸下是否够清晰。
+- [Print resolution checker](print-checker.html) - Check if an image is sharp enough for print at a chosen size. 检查图片在所选印制尺寸下是否够清晰。 ([French version](print-checker-fr.html))
 - [Image resizer](image-resizer.html) ([French version](image-resizer-fr.html)) - Resize and compress images in the browser. 在浏览器里调整图片尺寸并压缩。
 - [Image compressor](image-compressor.html) ([French version](image-compressor-fr.html)) - Compress an image to a target file size. 把图片压缩到指定文件大小。
 - [Slogan generator](slogan-generator.html) ([French version](slogan-generator-fr.html)) - Get slogan ideas for tees, mugs and gifts. 为 T 恤、马克杯和礼品获取标语灵感。
@@ -40,7 +40,7 @@ Browse by category. 按分类浏览。
 - [Invoice generator](invoice-generator.html) ([French version](invoice-generator-fr.html)) - Create invoices. 制作发票。
 - [Discount calculator](discount-calculator.html) ([French version](discount-calculator-fr.html)) - Calculate discounts and taxes. 计算折扣与税费。
 - [Tip calculator](tip-calculator.html) - Calculate tips. 计算小费。
-- [Price list generator](price-list-generator.html) - Create price lists. 制作价目表。
+- [Price list generator](price-list-generator.html) - Create price lists. 制作价目表。 ([French version](price-list-generator-fr.html))
 - [Food cost calculator](food-cost-calculator.html) ([French version](food-cost-calculator-fr.html)) - Calculate food cost percentage and margins for restaurants. 计算餐厅菜品成本率与毛利。
 - [Break-Even Calculator](break-even-calculator.html) ([French version](break-even-calculator-fr.html)) - Find your break-even point in units and revenue. 找出盈亏平衡点（单位数与营收）。
 - [Markup calculator](markup-calculator.html) ([French version](markup-calculator-fr.html)) - Calculate selling prices with markup. 计算加价后的售价。

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://cluoprints.com/print-cost-calculator-fr.html">
+<link rel="alternate" hreflang="en" href="https://cluoprints.com/print-cost-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://cluoprints.com/print-cost-calculator-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://cluoprints.com/print-cost-calculator.html">
+<title>Calculateur de coûts d'impression gratuit — CluoPrints</title>
+<meta name="description" content="Calculateur de coûts d'impression gratuit. Entrez le prix unitaire de votre fournisseur, la quantité, la majoration, la livraison et les taxes pour obtenir un total et un prix unitaire. Tout fonctionne dans votre navigateur.">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#222;line-height:1.5}
+h1{font-size:26px} h2{font-size:19px;margin-top:32px}
+label{display:block;margin:12px 0 4px;font-weight:bold}
+input,select{width:100%;padding:9px;font-size:16px;box-sizing:border-box}
+button{background:#1f3864;color:#fff;border:0;padding:12px 22px;font-size:17px;cursor:pointer;margin-top:16px}
+button:hover{background:#2e5596}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+td{border:1px solid #ccc;padding:8px 10px}
+td:last-child{text-align:right;font-weight:bold}
+.total td{background:#eef3fb;font-size:18px}
+.note{background:#fff8e1;border:1px solid #f0d878;padding:12px;margin-top:20px}
+a{color:#1f3864}
+footer{margin-top:36px;border-top:1px solid #ddd;padding-top:12px;font-size:14px;color:#555}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zetbhwibk5");
+</script>
+</head>
+<body>
+<h1>Calculateur de coûts d'impression gratuit</h1>
+<p>Estimez le total et le prix unitaire d'un travail d'impression. Entrez le vrai prix unitaire de votre fournisseur — ce calculateur ne contient aucune liste de prix inventée.</p>
+
+<label for="product">Produit</label>
+<select id="product">
+  <option>Cartes de visite</option>
+  <option>Prospectus</option>
+  <option>Cartes postales</option>
+  <option>Affiches</option>
+  <option>Brochures</option>
+  <option>Autocollants / étiquettes</option>
+  <option>Autre produit imprimé</option>
+</select>
+
+<label for="qty">Quantité</label>
+<input id="qty" type="number" min="1" step="1" value="500">
+
+<label for="unit">Coût unitaire (le prix par pièce de votre fournisseur)</label>
+<input id="unit" type="number" min="0" step="0.01" placeholder="p. ex. 0,25">
+
+<label for="markup">Majoration (%)</label>
+<input id="markup" type="number" min="0" step="1" value="30">
+
+<label for="shipping">Livraison</label>
+<input id="shipping" type="number" min="0" step="0.01" value="0">
+
+<label for="tax">Taxes (%)</label>
+<input id="tax" type="number" min="0" step="0.01" value="0">
+
+<button type="button" onclick="calc()">Calculer</button>
+
+<table id="results">
+  <tr><td>Coût de production</td><td id="rProduction">—</td></tr>
+  <tr><td>Majoration</td><td id="rMarkup">—</td></tr>
+  <tr><td>Livraison</td><td id="rShipping">—</td></tr>
+  <tr><td>Taxes</td><td id="rTax">—</td></tr>
+  <tr class="total"><td>Total</td><td id="rTotal">—</td></tr>
+  <tr class="total"><td>Par unité</td><td id="rPerUnit">—</td></tr>
+</table>
+
+<p><a id="emailBtn" href="mailto:info@cluoprints.com?subject=Demande%20de%20devis%20d%27impression">Envoyez cette estimation à CluoPrints pour un devis formel</a></p>
+
+<div class="note">
+<strong>Note d'honnêteté :</strong> Remplacez les exemples par le vrai devis de votre fournisseur. La devise suit le coût unitaire que vous entrez (USD, CAD, etc.). Les taxes et la livraison sont appliquées exactement comme vous les entrez — rien n'est ajouté en douce.
+</div>
+
+<h2>Formats de coupe courants (référence seulement, sans prix)</h2>
+<table>
+  <tr><td>Carte de visite</td><td>3,5 × 2 po (89 × 51 mm)</td></tr>
+  <tr><td>Carte postale</td><td>4 × 6 po (102 × 152 mm)</td></tr>
+  <tr><td>Prospectus</td><td>5,5 × 8,5 po / A5 148 × 210 mm</td></tr>
+  <tr><td>Brochure (triptyque, à plat)</td><td>11 × 8,5 po</td></tr>
+  <tr><td>Affiche</td><td>18 × 24 po / A3 297 × 420 mm</td></tr>
+</table>
+<p>Les formats de coupe varient selon l'imprimeur — confirmez avant de commander.</p>
+
+<footer>
+Outil gratuit par <a href="https://cluoprints.com">CluoPrints</a> · Contact : <a href="mailto:info@cluoprints.com">info@cluoprints.com</a><br>
+Tout fonctionne dans votre navigateur. Rien de ce que vous tapez n'est téléversé ni conservé.
+</footer>
+
+<script>
+function num(id, fallback) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? fallback : v;
+}
+function money(n) { return "$" + n.toFixed(2); }
+function calc() {
+  var qty = num("qty", 0);
+  var unit = num("unit", 0);
+  var markup = num("markup", 0);
+  var shipping = num("shipping", 0);
+  var tax = num("tax", 0);
+  if (qty <= 0) {
+    document.getElementById("rProduction").textContent = "Entrez une quantité";
+    document.getElementById("rMarkup").textContent = "—";
+    document.getElementById("rShipping").textContent = "—";
+    document.getElementById("rTax").textContent = "—";
+    document.getElementById("rTotal").textContent = "—";
+    document.getElementById("rPerUnit").textContent = "—";
+    return;
+  }
+  var production = qty * unit;
+  var markupAmt = production * markup / 100;
+  var preTax = production + markupAmt + shipping;
+  var taxAmt = preTax * tax / 100;
+  var total = preTax + taxAmt;
+  var perUnit = total / qty;
+  document.getElementById("rProduction").textContent = money(production);
+  document.getElementById("rMarkup").textContent = money(markupAmt);
+  document.getElementById("rShipping").textContent = money(shipping);
+  document.getElementById("rTax").textContent = money(taxAmt);
+  document.getElementById("rTotal").textContent = money(total);
+  document.getElementById("rPerUnit").textContent = money(perUnit);
+  var product = document.getElementById("product").value;
+  var body = "Produit : " + product + "\nQuantité : " + qty + "\nCoût unitaire : " + money(unit) +
+    "\nMajoration : " + markup + "%\nLivraison : " + money(shipping) + "\nTaxes : " + tax + "%" +
+    "\nTotal : " + money(total) + "\nPar unité : " + money(perUnit) +
+    "\n\nVeuillez m'envoyer un devis formel.";
+  document.getElementById("emailBtn").href =
+    "mailto:info@cluoprints.com?subject=" + encodeURIComponent("Demande de devis d'impression") +
+    "&body=" + encodeURIComponent(body);
+}
+["qty", "unit", "markup", "shipping", "tax"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", calc);
+});
+document.getElementById("product").addEventListener("change", calc);
+(function prefill() {
+  var p = new URLSearchParams(window.location.search);
+  ["qty", "unit", "markup", "shipping", "tax"].forEach(function (id) {
+    if (p.has(id)) document.getElementById(id).value = p.get(id);
+  });
+  if (p.has("product")) document.getElementById("product").value = p.get("product");
+})();
+calc();
+</script>
+</body>
+</html>

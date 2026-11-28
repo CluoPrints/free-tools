@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://cluoprints.com/print-checker-fr.html">
+<link rel="alternate" hreflang="en" href="https://cluoprints.com/print-checker.html">
+<link rel="alternate" hreflang="fr" href="https://cluoprints.com/print-checker-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://cluoprints.com/print-checker.html">
+<title>Vérificateur de résolution d'impression — Outil gratuit | CluoPrints</title>
+<meta name="description" content="Vérificateur gratuit de qualité d'impression : téléversez une image pour voir sa taille en pixels et le plus grand format imprimable à 300 DPI et 150 DPI. Sans inscription, directement dans votre navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CluoPrints">
+<meta property="og:title" content="Vérificateur de résolution d'impression — Outil gratuit | CluoPrints">
+<meta property="og:description" content="Vérificateur gratuit de qualité d'impression : téléversez une image pour voir sa taille en pixels et le plus grand format imprimable à 300 DPI et 150 DPI. Sans inscription, directement dans votre navigateur.">
+<meta property="og:url" content="https://cluoprints.com/print-checker-fr.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<style>
+.tool-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px;margin-bottom:26px}
+.tool-box label{font-weight:600;display:block;margin-bottom:8px}
+.tool-box textarea,.tool-box input[type=text],.tool-box input[type=number],.tool-box input[type=file],.tool-box select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+.tool-box textarea{min-height:84px;resize:vertical}
+.tool-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:14px}
+.tool-row .grow{flex:1;min-width:180px}
+.tool-note{color:var(--muted);font-size:.92rem;margin-top:12px}
+.tool-box h3{font-size:1.08rem;margin:6px 0 14px}
+.tool-box h3:not(:first-child){margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.res-table{width:100%;border-collapse:collapse;margin-top:14px}
+.res-table th,.res-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.98rem}
+.res-table th{color:var(--muted);font-weight:600;width:44%}
+.res-table td{font-weight:600}
+.badge{display:inline-block;padding:7px 18px;border-radius:999px;font-weight:700;font-size:1rem;margin-top:16px}
+.badge.good{background:#dcfce7;color:#166534}
+.badge.mid{background:#fef9c3;color:#854d0e}
+.badge.bad{background:#fee2e2;color:#991b1b}
+.preview-img{display:block;max-width:100%;max-height:320px;margin:18px auto 4px;border-radius:12px;border:1px solid var(--line)}
+.copy-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--soft)}
+.copy-row .val{font-weight:700;font-size:1.02rem;word-break:break-all}
+.copy-row .lbl{color:var(--muted);font-size:.86rem;display:block;font-weight:600}
+.copy-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.big-swatch{height:110px;border-radius:14px;border:1px solid rgba(16,22,35,.08);margin-bottom:16px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 22px;border-radius:999px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+input[type=color]{width:100%;height:52px;border:1px solid var(--line);border-radius:10px;padding:4px;background:#fff;cursor:pointer}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5R8PVW312D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5R8PVW312D');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840800084252278"
+     crossorigin="anonymous"></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zetbhwibk5");
+</script>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="brand" href="index-fr.html">Cluo<span>Prints</span></a>
+    <button class="burger" aria-label="Menu">☰</button>
+    <div class="nav-links">
+      <a href="index-fr.html">Accueil</a>
+      <a href="shop-fr.html">Boutique</a>
+      <a href="services-fr.html">Services</a>
+      <a href="about-fr.html">À propos</a>
+      <a href="design-your-own-fr.html">Créez le vôtre</a>
+      <a href="ebooks-fr.html">Livres à colorier</a>
+      <a href="tools-fr.html" class="active">Outils gratuits</a>
+      <a href="print-checker.html">EN</a>
+    </div>
+  </nav>
+</header>
+
+<section class="section">
+  <h2>Vérificateur de résolution d'impression</h2>
+  <p class="sub">Téléversez votre design ou votre photo pour savoir jusqu'à quel format il peut être imprimé sans devenir flou. Tout est vérifié localement dans votre navigateur — votre image ne quitte jamais votre appareil.</p>
+  <div class="tool-box">
+    <label for="pcFile">Choisissez une image (JPG, PNG, WebP…)</label>
+    <input type="file" id="pcFile" accept="image/*">
+    <img id="pcPreview" class="preview-img" style="display:none" alt="">
+    <div id="pcResults" style="display:none">
+      <table class="res-table">
+        <tr><th>Taille de l'image (pixels)</th><td id="pcDims">—</td></tr>
+        <tr><th>Taille du fichier</th><td id="pcSize">—</td></tr>
+        <tr><th>Format max à 300 DPI (qualité photo)</th><td id="pc300">—</td></tr>
+        <tr><th>Format max à 150 DPI (affiches, bannières)</th><td id="pc150">—</td></tr>
+      </table>
+      <span class="badge" id="pcBadge"></span>
+      <p class="tool-note" id="pcAdvice"></p>
+    </div>
+    <p class="tool-note">Repère simple : 300 DPI pour tout ce qui se regarde de près (photos, couvertures, étiquettes), 150 DPI suffit pour les affiches et bannières vues de loin.</p>
+  </div>
+  <div class="cta-band">
+  <h2>Envie de l'imprimer?</h2>
+  <p>Nous pouvons imprimer votre design sur des t-shirts, chandails, tasses, affiches et plus — imprimé sur commande au Québec, sans minimum, avec un aperçu gratuit avant de payer.</p>
+  <a class="btn" href="contact-fr.html">Contactez-nous pour un devis gratuit</a>
+</div>
+</section>
+<div id="toast"></div>
+<footer>
+  <div class="foot">
+    <div>
+      <h4>CluoPrints</h4>
+      <p style="font-size:.92rem">Designs graphiques originaux et studio de design personnalisé au Québec, Canada.</p>
+    </div>
+    <div>
+      <h4>Légal</h4>
+      <a href="terms-fr.html">Conditions</a>
+      <a href="privacy-fr.html">Confidentialité</a>
+      <a href="refund-fr.html">Remboursements</a>
+      <a href="shipping-fr.html">Livraison</a>
+      <a href="ip-policy-fr.html">Propriété intellectuelle</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:info@cluoprints.com">info@cluoprints.com</a><br>
+      <a href="index.html">English version</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 CluoPrints. Tous droits réservés. Chaque design est original.</p>
+</footer>
+<script src="app.js"></script>
+<script>
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.className='show';setTimeout(function(){t.className='';},1800);}
+function copyText(txt,msg){
+  function done(){showToast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else{fallback();}
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+function fmtBytes(b){if(b===0)return '0 B';var u=['B','KB','MB','GB'],i=Math.floor(Math.log(b)/Math.log(1024));return (b/Math.pow(1024,i)).toFixed(i?2:0)+' '+u[i];}
+var B={good:'✓ Parfait pour l\'impression',mid:'◐ Bien pour petits formats',bad:'✕ Résolution trop faible'};
+var A={good:'Cette image est assez grande pour des impressions nettes aux formats ci-dessus.',mid:'À réserver aux petits formats (cartes, étiquettes, petites photos). Pour un grand format, demandez un fichier en plus haute résolution.',bad:'Trop petite pour une impression de qualité — le résultat sera pixelisé. Demandez le fichier original en haute résolution.'};
+document.getElementById('pcFile').addEventListener('change',function(){
+  var f=this.files[0]; if(!f)return;
+  var url=URL.createObjectURL(f), img=new Image();
+  img.onload=function(){
+    var w=img.naturalWidth,h=img.naturalHeight;
+    function sz(dpi){var iw=w/dpi,ih=h/dpi;return iw.toFixed(1).replace('.',',')+' × '+ih.toFixed(1).replace('.',',')+' po ('+(iw*2.54).toFixed(1).replace('.',',')+' × '+(ih*2.54).toFixed(1).replace('.',',')+' cm)';}
+    document.getElementById('pcDims').textContent=w+' × '+h+' px';
+    document.getElementById('pcSize').textContent=fmtBytes(f.size);
+    document.getElementById('pc300').textContent=sz(300);
+    document.getElementById('pc150').textContent=sz(150);
+    var badge=document.getElementById('pcBadge'), key;
+    if(w/300>=8){key='good';}else if(w/300>=3.5){key='mid';}else{key='bad';}
+    badge.className='badge '+key; badge.textContent=B[key];
+    document.getElementById('pcAdvice').textContent=A[key];
+    var pv=document.getElementById('pcPreview'); pv.src=url; pv.style.display='block';
+    document.getElementById('pcResults').style.display='block';
+  };
+  img.src=url;
+});
+</script>
+<script src="motion.js"></script>
+</body>
+</html>

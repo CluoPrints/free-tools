@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Retouche d’image IA · Créateur d’icônes monochromes</title>
+<meta name="description" content="Créateur d’icônes monochromes gratuit : importez n’importe quelle image, uniformisez-la en un seul style monochrome, gardez vos résultats préférés comme références de style et téléchargez des PNG multi-tailles. Sans inscription, dans votre navigateur.">
+<link rel="canonical" href="https://cluoprints.com/single-color-icon-maker-fr.html">
+<link rel="alternate" hreflang="en" href="https://cluoprints.com/single-color-icon-maker.html">
+<link rel="alternate" hreflang="fr" href="https://cluoprints.com/single-color-icon-maker-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://cluoprints.com/single-color-icon-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CluoPrints">
+<meta property="og:title" content="Créateur d’icônes monochromes — Outil gratuit | CluoPrints">
+<meta property="og:description" content="Créateur d’icônes monochromes gratuit : importez n’importe quelle image, uniformisez-la en un seul style monochrome, gardez vos résultats préférés comme références de style et téléchargez des PNG multi-tailles. Sans inscription, dans votre navigateur.">
+<meta property="og:url" content="https://cluoprints.com/single-color-icon-maker-fr.html">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5R8PVW312D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5R8PVW312D');
+</script>
+<style>
+  :root{
+    --bg:#f4f2ed; --panel:#ffffff; --panel-2:#ece9e2; --ink:#1c1a17; --ink-2:#5c574f;
+    --line:#ddd8cf; --accent:#1d4ed8; --accent-ink:#ffffff; --accent-soft:#dbe6ff;
+    --good:#177245; --warn:#9a3412; --chip:#ece9e2;
+    --shadow:0 1px 2px rgba(28,26,23,.06),0 8px 24px rgba(28,26,23,.07);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512; --panel:#22201c; --panel-2:#2b2925; --ink:#f0ede7; --ink-2:#a89f93;
+      --line:#3a372f; --accent:#6ea8ff; --accent-ink:#0d1526; --accent-soft:#22314f;
+      --good:#5ec98d; --warn:#f0a35e; --chip:#2b2925;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+  h1{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:800;letter-spacing:.01em}
+  .lede{color:var(--ink-2);font-size:14.5px;margin:0;max-width:640px}
+  .lede b{color:var(--ink)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+  .flow span{
+    font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;color:var(--ink-2);
+  }
+  .flow span.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+  @media (max-width:860px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .card h2{font-size:15px;margin:0 0 12px;font-weight:800}
+  .card h2 .no{
+    display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);font-size:12px;margin-right:7px;vertical-align:2px;
+  }
+  .card + .card{margin-top:16px}
+  /* upload */
+  .drop{
+    border:2px dashed var(--line);border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;
+    transition:border-color .15s, background .15s;background:var(--panel-2);
+  }
+  .drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+  .drop .big{font-size:15px;font-weight:700}
+  .drop .small{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+  .pickwrap{position:relative;display:block;width:fit-content;max-width:94%;margin:12px auto 2px}
+  .pickface{display:inline-block;padding:9px 18px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:14.5px}
+  .pickinput{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .samples{margin-top:12px}
+  .samples p{font-size:12.5px;color:var(--ink-2);margin:0 0 8px}
+  .sample-row{display:flex;gap:8px}
+  .sample-btn{
+    flex:1;font-size:26px;line-height:1;padding:10px 0;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);cursor:pointer;
+  }
+  .sample-btn:hover{border-color:var(--accent)}
+  .filemeta{font-size:12.5px;color:var(--ink-2);margin-top:10px;word-break:break-all;display:none}
+  .upthumb{display:none;max-width:84px;max-height:84px;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+  /* swatches */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .sw{
+    border:2px solid var(--line);border-radius:10px;padding:7px 4px 5px;cursor:pointer;background:var(--panel);
+    text-align:center;font-size:12px;color:var(--ink-2);
+  }
+  .sw .dot{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 4px;border:1px solid rgba(0,0,0,.15)}
+  .sw.sel{border-color:var(--accent);color:var(--ink);font-weight:700}
+  .custom-color{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+  .custom-color input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:2px;cursor:pointer}
+  .lockbar{
+    display:none;margin-top:12px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;
+    padding:9px 12px;font-size:13px;
+  }
+  .lockbar b{color:var(--accent)}
+  .lockbar button{margin-left:8px}
+  /* sliders */
+  .ctl{margin:13px 0}
+  .ctl label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+  .ctl label output{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+  .seg{display:flex;gap:6px}
+  .seg button{
+    flex:1;padding:8px 4px;font-size:13px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink-2);cursor:pointer;font-family:inherit;
+  }
+  .seg button.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .check{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;margin:12px 0;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+  .check small{display:block;color:var(--ink-2);font-size:12px}
+  /* preview */
+  .preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.preview-grid{grid-template-columns:1fr}}
+  .pv{text-align:center}
+  .pv .tag{font-size:12.5px;color:var(--ink-2);margin-bottom:7px;font-weight:700;letter-spacing:.04em}
+  .frame{
+    aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+  }
+  .frame.checker{
+    background-color:#fff;
+    background-image:linear-gradient(45deg,#d9d9d9 25%,transparent 25%),linear-gradient(-45deg,#d9d9d9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d9d9d9 75%),linear-gradient(-45deg,transparent 75%,#d9d9d9 75%);
+    background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;
+  }
+  @media (prefers-color-scheme: dark){.frame.checker{background-color:#2a2a2a}}
+  .frame img,.frame canvas{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block}
+  .frame .empty{color:var(--ink-2);font-size:13.5px;padding:20px}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  button.btn{
+    font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  }
+  button.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  button.btn:disabled{opacity:.45;cursor:not-allowed}
+  button.btn.small{padding:6px 12px;font-size:12.5px;font-weight:600}
+  .sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .sizes button{
+    font-family:inherit;font-size:13px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--ink);cursor:pointer;font-weight:600;
+  }
+  .sizes button:disabled{opacity:.45;cursor:not-allowed}
+  .sizes button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  /* library */
+  .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+  .lib-item{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel)}
+  .lib-item .thumb{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center}
+  @media (prefers-color-scheme: dark){.lib-item .thumb{background:#2a2a2a}}
+  .lib-item img{width:100%;height:100%;object-fit:contain;display:block}
+  .lib-item .bar{display:flex;gap:4px;padding:6px}
+  .lib-item .bar button{
+    flex:1;font-family:inherit;font-size:11.5px;padding:6px 2px;border-radius:7px;cursor:pointer;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  }
+  .lib-item .bar button.use{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .lib-empty{color:var(--ink-2);font-size:13.5px;border:1px dashed var(--line);border-radius:11px;padding:18px;text-align:center}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+    background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:999px;
+    transition:opacity .2s,transform .2s;z-index:50;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .note{font-size:12.5px;color:var(--ink-2);margin-top:14px}
+  .stat{font-size:12.5px;color:var(--ink-2)}
+  .stat b{color:var(--ink)}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840800084252278"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="motion.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zetbhwibk5");
+</script>
+</head>
+<body>
+<header style="background:#1c2430;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
+  <a href="index.html" style="color:#fff;font-weight:800;text-decoration:none;font-size:18px">CluoPrints</a>
+  <span style="font-size:14px"><a href="tools-fr.html" style="color:#fff;text-decoration:none">Outils gratuits</a> &nbsp;·&nbsp; <a href="single-color-icon-maker.html" style="color:#fff;text-decoration:none">EN</a></span>
+</header>
+<div class="wrap">
+  <h1>Créateur d’icônes monochromes</h1>
+  <p class="lede">Version gratuite · Tout est traité dans votre propre navigateur : <b>aucun envoi vers un serveur, aucune API d’IA payante</b>. Importez n’importe quelle image et uniformisez-la en un seul style monochrome. Enregistrez vos résultats préférés dans la bibliothèque de références : l’image suivante adopte automatiquement le même style, pour composer un ensemble d’icônes cohérent.</p>
+
+  <div class="flow" id="flowBar">
+    <span data-step="1" class="on">1 · Importer une image</span>
+    <span data-step="2">2 · Choisir couleur et style</span>
+    <span data-step="3">3 · Ajuster</span>
+    <span data-step="4">4 · Ajouter à la bibliothèque / Télécharger</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="card">
+        <h2><span class="no">1</span>Importer une image</h2>
+        <label class="drop" id="dropZone" for="fileInput" tabindex="0" aria-label="Importer une image">
+          <div class="big">Cliquez pour choisir une image, ou glissez-la ici</div>
+          <div class="small">JPG / PNG / WebP acceptés · Un sujet net sur fond simple donne les meilleurs résultats</div>
+          <span class="pickwrap"><span class="pickface">Choisir une image</span><input type="file" id="fileInput" class="pickinput" accept="image/*" /></span>
+        </label>
+        <div class="filemeta" id="fileMeta"></div>
+        <div class="filemeta" id="uploadStatus"></div>
+        <img class="upthumb" id="upThumb" alt="Votre image importée" />
+        <div class="samples">
+          <p>Pas d’image sous la main ? Essayez avec un exemple :</p>
+          <div class="sample-row">
+            <button class="sample-btn" data-emoji="🦆" title="Canard">🦆</button>
+            <button class="sample-btn" data-emoji="🕶️" title="Lunettes de soleil">🕶️</button>
+            <button class="sample-btn" data-emoji="🐶" title="Chien">🐶</button>
+            <button class="sample-btn" data-emoji="🎧" title="Écouteurs">🎧</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span>Couleur principale et style</h2>
+        <div class="swatches" id="swatches"></div>
+        <div class="custom-color">
+          <input type="color" id="customColor" value="#7c3aed" />
+          <span>Couleur personnalisée (cliquez sur l’échantillon pour choisir n’importe quelle couleur)</span>
+        </div>
+        <div class="lockbar" id="lockBar">
+          Style de la bibliothèque appliqué :<b id="lockName"></b>
+          <button class="btn small" id="unlockBtn" type="button">Déverrouiller</button>
+        </div>
+        <div class="ctl">
+          <label>Niveaux de couleur (moins = plus plat, plus icône)<output id="levelsOut">4</output></label>
+          <input type="range" id="levels" min="2" max="8" step="1" value="4" />
+        </div>
+        <div class="ctl">
+          <label>Relief (plage clair-obscur)<output id="depthOut">80</output></label>
+          <input type="range" id="depth" min="30" max="100" step="1" value="80" />
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">3</span>Ajustements</h2>
+        <label class="check">
+          <input type="checkbox" id="removeBg" checked />
+          <span>Supprimer le fond blanc<small>Rend les fonds presque blancs transparents, avec des bords adoucis</small></span>
+        </label>
+        <div class="ctl">
+          <label>Tolérance de détourage<output id="tolOut">28</output></label>
+          <input type="range" id="tol" min="5" max="60" step="1" value="28" />
+        </div>
+        <div class="ctl">
+          <label>Contraste<output id="contrastOut">15</output></label>
+          <input type="range" id="contrast" min="-40" max="60" step="1" value="15" />
+        </div>
+        <div class="ctl">
+          <label>Luminosité<output id="brightOut">0</output></label>
+          <input type="range" id="bright" min="-40" max="40" step="1" value="0" />
+        </div>
+        <div class="ctl">
+          <label>Marge de l’icône (%)<output id="padOut">8</output></label>
+          <input type="range" id="pad" min="0" max="25" step="1" value="8" />
+        </div>
+        <div class="ctl">
+          <label>Fond d’exportation</label>
+          <div class="seg" id="bgSeg">
+            <button data-bg="transparent" class="sel" type="button">Transparent</button>
+            <button data-bg="white" type="button">Blanc</button>
+            <button data-bg="light" type="button">Gris clair</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <h2>Aperçu</h2>
+        <div class="preview-grid">
+          <div class="pv">
+            <div class="tag">Original</div>
+            <div class="frame"><img id="srcImg" alt="Aperçu de l’original" style="display:none" /><div class="empty" id="srcEmpty">Aucune image<br/>Importez-en une à gauche, ou choisissez un exemple</div></div>
+          </div>
+          <div class="pv">
+            <div class="tag">Résultat monochrome</div>
+            <div class="frame checker"><canvas id="outCanvas" width="640" height="640" style="display:none"></canvas><div class="empty" id="outEmpty">Le résultat apparaîtra ici</div></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="addLibBtn" type="button" disabled>✓ Réussi, ajouter à la bibliothèque</button>
+          <button class="btn" id="resetBtn" type="button">Réinitialiser les paramètres</button>
+        </div>
+        <p class="note">Une fois ajoutée à la bibliothèque, la couleur et tous les réglages de cette image sont verrouillés comme « style actuel », et chaque image importée ensuite adopte automatiquement le même style — c’est le secret d’un ensemble d’icônes cohérent.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">4</span>Télécharger (PNG multi-tailles)</h2>
+        <div class="sizes" id="sizeBtns">
+          <button data-size="1024" type="button" disabled>1024 × 1024</button>
+          <button data-size="512" type="button" disabled>512 × 512</button>
+          <button data-size="256" type="button" disabled>256 × 256</button>
+          <button data-size="128" type="button" disabled>128 × 128</button>
+          <button data-size="64" type="button" disabled>64 × 64</button>
+          <button data-size="32" type="button" disabled>32 × 32</button>
+        </div>
+        <p class="note">Ceci télécharge l’image actuellement en aperçu. Chaque image de la bibliothèque peut aussi être téléchargée séparément (voir les boutons sur sa carte ci-dessous).</p>
+      </section>
+
+      <section class="card">
+        <h2>Bibliothèque de références <span class="stat" id="libStat">(<b>0</b> au total)</span></h2>
+        <div class="lib-empty" id="libEmpty">Toujours vide. Quand une image vous plaît, cliquez sur « Ajouter à la bibliothèque » : elle apparaîtra ici comme référence de style pour les images suivantes.</div>
+        <div class="lib-grid" id="libGrid"></div>
+        <div class="actions" id="libActions" style="display:none">
+          <button class="btn small" id="dlAllBtn" type="button">Tout télécharger un par un (512 px)</button>
+          <button class="btn small" id="clearLibBtn" type="button">Vider la bibliothèque</button>
+        </div>
+        <p class="note">La bibliothèque n’existe que dans cette page : actualiser ou fermer la page l’efface. Téléchargez d’abord vos images importantes.</p>
+      </section>
+    </div>
+  </div>
+<p class="note" style="font-size:13px">Besoin d’un ensemble assorti pour votre commerce ? <a href="mailto:info@cluoprints.com?subject=Conception%20de%20menu">Conception de menu dès 149 $</a> · <a href="mailto:info@cluoprints.com?subject=Forfait%20médias%20sociaux">Forfait médias sociaux dès 149 $ CA/mois</a> · <a href="mailto:info@cluoprints.com?subject=Site%20Web">Site Web dès 699 $ CA</a></p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PRESETS = [
+    {name:"Bleu classique", hex:"#2563eb"},
+    {name:"Orange vif", hex:"#ea580c"},
+    {name:"Vert forêt",   hex:"#16a34a"},
+    {name:"Rouge baie",   hex:"#dc2645"},
+    {name:"Violet raisin", hex:"#7c3aed"},
+    {name:"Sarcelle",   hex:"#0e9594"},
+    {name:"Jaune miel",   hex:"#d97706"},
+    {name:"Graphite", hex:"#3f3f46"}
+  ];
+
+  var state = {
+    srcCanvas: null,     // original (réduit à <=1024)
+    srcName: "icon",
+    color: PRESETS[0].hex,
+    colorName: PRESETS[0].name,
+    locked: false,
+    bg: "transparent",
+    library: []          // {id, dataUrl(l’aperçu 512 utilise l’original traité en 1024), settings}
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    drop: $("dropZone"), file: $("fileInput"), fileMeta: $("fileMeta"),
+    status: $("uploadStatus"), upThumb: $("upThumb"),
+    srcImg: $("srcImg"), srcEmpty: $("srcEmpty"),
+    out: $("outCanvas"), outEmpty: $("outEmpty"),
+    swatches: $("swatches"), customColor: $("customColor"),
+    lockBar: $("lockBar"), lockName: $("lockName"),
+    levels: $("levels"), depth: $("depth"), removeBg: $("removeBg"),
+    tol: $("tol"), contrast: $("contrast"), bright: $("bright"), pad: $("pad"),
+    bgSeg: $("bgSeg"), addLib: $("addLibBtn"), reset: $("resetBtn"),
+    sizeBtns: $("sizeBtns"), libGrid: $("libGrid"), libEmpty: $("libEmpty"),
+    libStat: $("libStat"), libActions: $("libActions"),
+    toast: $("toast"), flow: $("flowBar")
+  };
+  var outCtx = els.out.getContext("2d");
+
+  function toast(msg){
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ els.toast.classList.remove("show"); }, 2400);
+  }
+  function setStatus(msg){
+    if(!msg){ els.status.style.display = "none"; els.status.textContent = ""; return; }
+    els.status.style.display = "block";
+    els.status.textContent = msg;
+  }
+
+  /* ---------- Outils de couleur ---------- */
+  function hexToRgb(hex){
+    hex = hex.replace("#","");
+    if(hex.length===3) hex = hex.split("").map(function(c){return c+c;}).join("");
+    var n = parseInt(hex,16);
+    return {r:(n>>16)&255, g:(n>>8)&255, b:n&255};
+  }
+  function mix(a,b,t){ return {r:Math.round(a.r+(b.r-a.r)*t), g:Math.round(a.g+(b.g-a.g)*t), b:Math.round(a.b+(b.b-a.b)*t)}; }
+  function rampFor(hex, depthPct){
+    var base = hexToRgb(hex);
+    var depth = depthPct/100;               // Relief : jusqu’où la teinte la plus sombre est poussée vers le noir
+    var dark = mix(base, {r:0,g:0,b:0}, 0.25 + depth*0.55);
+    var lite = mix(base, {r:255,g:255,b:255}, 0.88 - depth*0.25);
+    return {dark:dark, base:base, lite:lite};
+  }
+
+  /* ---------- Lecture des réglages ---------- */
+  function getSettings(){
+    return {
+      color: state.color, colorName: state.colorName,
+      levels: +els.levels.value, depth: +els.depth.value,
+      removeBg: els.removeBg.checked, tol: +els.tol.value,
+      contrast: +els.contrast.value, bright: +els.bright.value,
+      pad: +els.pad.value, bg: state.bg
+    };
+  }
+  function applySettings(s){
+    state.color = s.color; state.colorName = s.colorName;
+    els.levels.value = s.levels; els.depth.value = s.depth;
+    els.removeBg.checked = s.removeBg; els.tol.value = s.tol;
+    els.contrast.value = s.contrast; els.bright.value = s.bright;
+    els.pad.value = s.pad; state.bg = s.bg;
+    syncOutputs(); syncSwatchSel(); syncBgSeg();
+  }
+  function syncOutputs(){
+    $("levelsOut").textContent = els.levels.value;
+    $("depthOut").textContent = els.depth.value;
+    $("tolOut").textContent = els.tol.value;
+    $("contrastOut").textContent = els.contrast.value;
+    $("brightOut").textContent = els.bright.value;
+    $("padOut").textContent = els.pad.value;
+  }
+
+  /* ---------- Traitement principal ---------- */
+  // Rendre l’original en icône monochrome sur le canevas cible (carré size×size)
+  function render(targetCanvas, size, s){
+    s = s || getSettings();
+    var src = state.srcCanvas;
+    if(!src) return false;
+    targetCanvas.width = size; targetCanvas.height = size;
+    var ctx = targetCanvas.getContext("2d");
+
+    // 1) D’abord, traitement pixel par pixel à la taille d’origine
+    var work = document.createElement("canvas");
+    work.width = src.width; work.height = src.height;
+    var wctx = work.getContext("2d");
+    wctx.drawImage(src, 0, 0);
+    var imgData;
+    try { imgData = wctx.getImageData(0,0,work.width,work.height); }
+    catch(e){ toast("Impossible de lire les pixels de cette image (peut-être inter-domaines). Essayez une image locale."); return false; }
+    var d = imgData.data;
+    var ramp = rampFor(s.color, s.depth);
+    var levels = s.levels;
+    var cf = (259*(s.contrast+255))/(255*(259-s.contrast)); // coefficient de contraste (version simplifiée utilisée ici)
+    var cAdj = 1 + s.contrast/100;
+    var tol = s.tol;
+    for(var i=0;i<d.length;i+=4){
+      var r=d[i], g=d[i+1], b=d[i+2], a=d[i+3];
+      if(a===0) continue;
+      var lum = (0.299*r + 0.587*g + 0.114*b)/255;      // 0..1
+      // Supprimer le fond blanc : plus c’est proche du blanc pur, plus c’est transparent (avec fondu)
+      if(s.removeBg){
+        var white = Math.min(r,g,b)/255;                 // compte comme blanc seulement si les trois canaux sont élevés
+        var start = 1 - tol/100;                          // point où la transparence commence
+        if(white > start){
+          var t = (white - start)/Math.max(0.01,(1-start)); // 0..1
+          a = Math.round(a * (1 - Math.pow(t,1.6)));
+          if(a<8){ d[i+3]=0; continue; }
+        }
+      }
+      // Luminosité/contraste
+      lum = lum + s.bright/200;
+      lum = (lum - 0.5)*cAdj + 0.5;
+      if(lum<0) lum=0; if(lum>1) lum=1;
+      // Quantification des niveaux de couleur (aplatissement)
+      var q = Math.round(lum*(levels-1))/(levels-1);
+      // Choix le long de la rampe : 0 → sombre, 0,5 → couleur principale, 1 → clair presque blanc
+      var col;
+      if(q<=0.5) col = mix(ramp.dark, ramp.base, q*2);
+      else col = mix(ramp.base, ramp.lite, (q-0.5)*2);
+      d[i]=col.r; d[i+1]=col.g; d[i+2]=col.b; d[i+3]=a;
+    }
+    wctx.putImageData(imgData,0,0);
+
+    // 2) Puis composition sur un canevas carré (centré + marge + fond)
+    if(s.bg==="white"){ ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,size,size); }
+    else if(s.bg==="light"){ ctx.fillStyle="#eef0f2"; ctx.fillRect(0,0,size,size); }
+    else ctx.clearRect(0,0,size,size);
+    var padPx = size * s.pad/100;
+    var avail = size - padPx*2;
+    var scale = Math.min(avail/src.width, avail/src.height);
+    var w = src.width*scale, h = src.height*scale;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(work, (size-w)/2, (size-h)/2, w, h);
+    return true;
+  }
+
+  function refresh(){
+    syncOutputs();
+    var has = !!state.srcCanvas;
+    els.addLib.disabled = !has;
+    var btns = els.sizeBtns.querySelectorAll("button");
+    for(var i=0;i<btns.length;i++) btns[i].disabled = !has;
+    if(!has) return;
+    if(render(els.out, 640)){
+      els.out.style.display = "block";
+      els.outEmpty.style.display = "none";
+    }
+    setStep(state.library.length ? 4 : 2);
+  }
+
+  function setStep(n){
+    var spans = els.flow.querySelectorAll("span");
+    for(var i=0;i<spans.length;i++){
+      spans[i].classList.toggle("on", +spans[i].getAttribute("data-step") <= n);
+    }
+  }
+
+  /* ---------- Chargement des images ---------- */
+  function loadImageElement(img, name){
+    var max = 1024;
+    var scale = Math.min(1, max/Math.max(img.naturalWidth||img.width, img.naturalHeight||img.height));
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round((img.naturalWidth||img.width)*scale));
+    c.height = Math.max(1, Math.round((img.naturalHeight||img.height)*scale));
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    state.srcCanvas = c;
+    state.srcName = (name||"icon").replace(/\.[^.]+$/,"") || "icon";
+    els.srcImg.src = c.toDataURL("image/png");
+    els.srcImg.style.display = "block";
+    els.upThumb.src = els.srcImg.src;
+    els.upThumb.style.display = "block";
+    els.srcEmpty.style.display = "none";
+    els.fileMeta.style.display = "block";
+    els.fileMeta.textContent = "Image actuelle : " + state.srcName + "(" + c.width + " × " + c.height + ")" +
+      (state.locked ? " · Style de la bibliothèque appliqué automatiquement" : "");
+    setStep(2);
+    refresh();
+  }
+  function loadFile(file){
+    if(!file) return;
+    setStatus("Traitement en cours\u2026");
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    var done = false;
+    function fail(){ if(done) return; done = true; setStatus("Impossible de lire cette image. Essayez-en une autre, id\u00e9alement un JPG ou un PNG enregistr\u00e9 sur cet appareil."); }
+    img.onload = function(){ if(done) return; done = true; setStatus(""); loadImageElement(img, file.name); URL.revokeObjectURL(url); };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      var reader = new FileReader();
+      reader.onload = function(){
+        var img2 = new Image();
+        img2.onload = function(){ if(done) return; done = true; setStatus(""); loadImageElement(img2, file.name); };
+        img2.onerror = fail;
+        img2.src = reader.result;
+      };
+      reader.onerror = fail;
+      try { reader.readAsDataURL(file); } catch(e) { fail(); }
+    };
+    img.src = url;
+  }
+  function loadEmoji(emoji){
+    var c = document.createElement("canvas");
+    c.width = 480; c.height = 480;
+    var x = c.getContext("2d");
+    x.font = "380px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText(emoji, 240, 258);
+    var img = new Image();
+    img.onload = function(){ loadImageElement(img, "sample-" + emoji); };
+    img.src = c.toDataURL("image/png");
+  }
+
+  els.drop.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); els.file.click(); } });
+  var _lastSig = "";
+  function tryPick(){
+    var f = els.file.files && els.file.files[0];
+    if(!f) return;
+    var sig = f.name + "|" + f.size + "|" + f.lastModified;
+    if(sig === _lastSig) return;
+    _lastSig = sig;
+    loadFile(f);
+  }
+  els.file.addEventListener("change", tryPick);
+  els.file.addEventListener("input", tryPick);
+  window.addEventListener("focus", function(){
+    var n = 0;
+    var t = setInterval(function(){ tryPick(); if(++n >= 10) clearInterval(t); }, 300);
+  });
+  setInterval(tryPick, 1200);
+  ["dragenter","dragover"].forEach(function(ev){ els.drop.addEventListener(ev, function(e){ e.preventDefault(); els.drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ els.drop.addEventListener(ev, function(e){ e.preventDefault(); els.drop.classList.remove("over"); }); });
+  els.drop.addEventListener("drop", function(e){ loadFile(e.dataTransfer.files[0]); });
+  document.querySelectorAll(".sample-btn").forEach(function(b){
+    b.addEventListener("click", function(){ loadEmoji(b.getAttribute("data-emoji")); });
+  });
+
+  /* ---------- Choix du style ---------- */
+  PRESETS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sw"; b.setAttribute("data-hex", p.hex);
+    b.innerHTML = '<span class="dot" style="background:'+p.hex+'"></span>' + p.name;
+    b.addEventListener("click", function(){
+      state.color = p.hex; state.colorName = p.name;
+      state.locked = false; els.lockBar.style.display = "none";
+      syncSwatchSel(); refresh();
+    });
+    els.swatches.appendChild(b);
+  });
+  function syncSwatchSel(){
+    var nodes = els.swatches.querySelectorAll(".sw");
+    for(var i=0;i<nodes.length;i++){
+      nodes[i].classList.toggle("sel", nodes[i].getAttribute("data-hex").toLowerCase() === state.color.toLowerCase());
+    }
+  }
+  els.customColor.addEventListener("input", function(){
+    state.color = els.customColor.value; state.colorName = "Couleur personnalisée";
+    state.locked = false; els.lockBar.style.display = "none";
+    syncSwatchSel(); refresh();
+  });
+  $("unlockBtn").addEventListener("click", function(){
+    state.locked = false; els.lockBar.style.display = "none"; toast("Verrouillage du style levé, vous pouvez changer de couleur librement");
+  });
+
+  /* ---------- Commandes ---------- */
+  [els.levels, els.depth, els.tol, els.contrast, els.bright, els.pad].forEach(function(el){
+    el.addEventListener("input", refresh);
+  });
+  els.removeBg.addEventListener("change", refresh);
+  function syncBgSeg(){
+    var btns = els.bgSeg.querySelectorAll("button");
+    for(var i=0;i<btns.length;i++) btns[i].classList.toggle("sel", btns[i].getAttribute("data-bg")===state.bg);
+  }
+  els.bgSeg.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ state.bg = b.getAttribute("data-bg"); syncBgSeg(); refresh(); });
+  });
+  els.reset.addEventListener("click", function(){
+    applySettings({ color:PRESETS[0].hex, colorName:PRESETS[0].name, levels:4, depth:80,
+      removeBg:true, tol:28, contrast:15, bright:0, pad:8, bg:"transparent" });
+    state.locked = false; els.lockBar.style.display = "none";
+    refresh(); toast("Paramètres réinitialisés");
+  });
+
+  /* ---------- Téléchargement ---------- */
+  function downloadCanvas(canvas, filename){
+    var a = document.createElement("a");
+    a.download = filename;
+    a.href = canvas.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  els.sizeBtns.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var size = +b.getAttribute("data-size");
+      var c = document.createElement("canvas");
+      if(render(c, size)) downloadCanvas(c, state.srcName + "-" + state.colorName + "-" + size + ".png");
+    });
+  });
+
+  /* ---------- Bibliothèque de références ---------- */
+  function renderLibrary(){
+    els.libGrid.innerHTML = "";
+    els.libEmpty.style.display = state.library.length ? "none" : "block";
+    els.libActions.style.display = state.library.length ? "flex" : "none";
+    els.libStat.innerHTML = "(<b>" + state.library.length + "</b> au total)";
+    state.library.forEach(function(item){
+      var div = document.createElement("div");
+      div.className = "lib-item";
+      div.innerHTML =
+        '<div class="thumb"><img alt="Icône de la bibliothèque"></div>' +
+        '<div class="bar">' +
+          '<button class="use" type="button">Appliquer le style</button>' +
+          '<button class="dl" type="button">Télécharger 512</button>' +
+          '<button class="del" type="button">Supprimer</button>' +
+        '</div>';
+      div.querySelector("img").src = item.thumb;
+      div.querySelector(".use").addEventListener("click", function(){
+        applySettings(item.settings);
+        state.locked = true;
+        els.lockName.textContent = item.settings.colorName;
+        els.lockBar.style.display = "block";
+        refresh();
+        toast("Style « " + item.settings.colorName + " » verrouillé, l’image suivante l’adoptera automatiquement");
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+      div.querySelector(".dl").addEventListener("click", function(){
+        // Rendre à nouveau avec l’original et les réglages propres à cette entrée, puis télécharger
+        var keepSrc = state.srcCanvas, keepSet = getSettings();
+        state.srcCanvas = item.srcCanvas;
+        var c = document.createElement("canvas");
+        if(render(c, 512, item.settings)) downloadCanvas(c, item.name + "-512.png");
+        state.srcCanvas = keepSrc; applySettings(keepSet); refresh();
+      });
+      div.querySelector(".del").addEventListener("click", function(){
+        state.library = state.library.filter(function(x){ return x.id !== item.id; });
+        renderLibrary(); toast("Retirée de la bibliothèque");
+      });
+      els.libGrid.appendChild(div);
+    });
+  }
+
+  els.addLib.addEventListener("click", function(){
+    if(!state.srcCanvas) return;
+    var c = document.createElement("canvas");
+    if(!render(c, 512)) return;
+    var s = getSettings();
+    state.library.push({
+      id: Date.now() + Math.random(),
+      name: state.srcName + "-" + s.colorName,
+      thumb: c.toDataURL("image/png"),
+      srcCanvas: state.srcCanvas,
+      settings: s
+    });
+    // L’ajout la verrouille comme style actuel
+    state.locked = true;
+    els.lockName.textContent = s.colorName;
+    els.lockBar.style.display = "block";
+    if(state.srcCanvas){
+      els.fileMeta.textContent = "Image actuelle : " + state.srcName + " · Style de la bibliothèque appliqué automatiquement";
+    }
+    renderLibrary();
+    setStep(4);
+    toast("Ajoutée à la bibliothèque et verrouillée comme style actuel — importez simplement l’image suivante");
+  });
+
+  $("clearLibBtn").addEventListener("click", function(){
+    state.library = []; state.locked = false; els.lockBar.style.display = "none";
+    renderLibrary(); toast("Bibliothèque vidée");
+  });
+  $("dlAllBtn").addEventListener("click", function(){
+    if(!state.library.length) return;
+    var keepSrc = state.srcCanvas, keepSet = getSettings();
+    var i = 0;
+    toast("Téléchargement un par un, " + state.library.length + " images au total");
+    (function next(){
+      if(i >= state.library.length){
+        state.srcCanvas = keepSrc; if(keepSrc){ applySettings(keepSet); refresh(); }
+        return;
+      }
+      var item = state.library[i++];
+      state.srcCanvas = item.srcCanvas;
+      var c = document.createElement("canvas");
+      if(render(c, 512, item.settings)) downloadCanvas(c, item.name + "-512.png");
+      setTimeout(next, 450);
+    })();
+  });
+
+  /* ---------- Initialisation ---------- */
+  syncOutputs(); syncSwatchSel(); syncBgSeg(); refresh();
+})();
+</script>
+<script src="motion.js"></script>
+</body>
+</html>

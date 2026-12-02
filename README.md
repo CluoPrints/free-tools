@@ -1,7 +1,7 @@
 # free-tools
 
 
-29 free browser tools by CluoPrints — print, small-business, social-media and life & productivity tools, each with an English and French version, all running entirely in your browser. No sign-up, no installation.
+30 free browser tools by CluoPrints — print, small-business, social-media and life & productivity tools, each with an English and French version, all running entirely in your browser. No sign-up, no installation.
 
 
 These tools run entirely in your browser and are free to use. No installation is needed — just open them in your browser and start using them.
@@ -62,3 +62,5 @@ Browse by category. 按分类浏览。
 
 
 - [Life Decision Simulator](decision-simulator.html) ([French version](decision-simulator-fr.html)) - Weigh options with weighted criteria and see a clear winner. 用加权标准比较选项、得出
+
+- [Free Christmas party games](christmas-games-free.html) ([French version](christmas-games-free-fr.html)) - Two free printable Christmas party games. 两款免费可打印圣诞派对游戏。

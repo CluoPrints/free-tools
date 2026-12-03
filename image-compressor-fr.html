@@ -231,6 +231,8 @@ document.getElementById('icGoBtn').addEventListener('click',function(){
   var btn=this;
   btn.disabled=true;btn.textContent='Compression…';
   setStatus('','');
+  document.getElementById('toast').className='';
+  document.getElementById('toast').textContent='';
   document.getElementById('icResult').style.display='none';
   if(icFileObj.size<=target){
     setStatus('status-ok','Ce fichier fait déjà '+fmtBytes(icFileObj.size)+', soit moins que votre cible de '+icTargetKB+' Ko — aucune compression nécessaire.');
@@ -259,7 +261,7 @@ document.getElementById('icGoBtn').addEventListener('click',function(){
     btn.disabled=false;btn.textContent='Compresser l’image';
     showToast('Compressé à '+fmtBytes(blob.size)+'.');
   };
-  var fail=function(msg){setStatus('status-err',msg);btn.disabled=false;btn.textContent='Compresser l’image';};
+  var fail=function(msg){setStatus('status-err',msg);document.getElementById('icResult').style.display='none';document.getElementById('toast').className='';document.getElementById('toast').textContent='';btn.disabled=false;btn.textContent='Compresser l’image';};
   if(keepPng){
     /* PNG : la qualité ne s’applique pas, on cherche plutôt l’échelle par dichotomie. */
     var lo=0.05,hi=1.0,best=null,bestBlob=null;

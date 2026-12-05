@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://cluoprints.com/food-cost-calculator.html">
+<link rel="alternate" hreflang="en" href="https://cluoprints.com/food-cost-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://cluoprints.com/food-cost-calculator-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://cluoprints.com/food-cost-calculator.html">
 <title>Food Cost Calculator — Free Tool | CluoPrints</title>
 <meta name="description" content="Free food cost calculator for restaurant owners: enter a menu price and the ingredient cost per dish, and see the food cost %, gross margin % and gross profit per dish.">
 <meta property="og:type" content="website">
@@ -35,6 +38,13 @@
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3840800084252278"
      crossorigin="anonymous"></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zetbhwibk5");
+</script>
 </head>
 <body>
 <header>
@@ -69,13 +79,18 @@
         <label for="fcCost">Ingredient cost per dish ($)</label>
         <input type="number" id="fcCost" min="0" step="0.01" placeholder="e.g. 7.20">
       </div>
+      <div class="grow">
+        <label for="fcTarget">Target food cost (%)</label>
+        <input type="number" id="fcTarget" min="1" max="99" step="0.5" value="30">
+      </div>
     </div>
     <table class="res-table">
       <tr><th>Food cost %</th><td id="fcPct">—</td></tr>
       <tr><th>Gross profit per dish</th><td id="fcProfit">—</td></tr>
       <tr><th>Gross margin %</th><td id="fcMargin">—</td></tr>
+      <tr><th>Suggested menu price at target</th><td id="fcSuggested">—</td></tr>
     </table>
-    <p class="tool-note">Food cost % is the share of the menu price spent on ingredients for one dish. Gross profit is the menu price minus the ingredient cost. Gross margin % is the share of the menu price left after ingredient cost, before labour, rent and other costs. These figures come only from the two numbers you enter.</p>
+    <p class="tool-note">Food cost % is the share of the menu price spent on ingredients for one dish. Gross profit is the menu price minus the ingredient cost. Gross margin % is the share of the menu price left after ingredient cost, before labour, rent and other costs. Pricing from cost instead? The suggested menu price is your ingredient cost divided by your target food cost % — many restaurants aim for 28–35%.</p>
   </div>
   <p class="tool-note"><a href="tools.html">Back to all free tools</a> · <a href="services.html">See our services</a> · CluoPrints also builds business websites: from C$699 one-time, then C$120/year all-inclusive.</p>
 </section>
@@ -116,6 +131,12 @@ function fmtPct(n){return n.toFixed(1)+'%';}
 function fcCalc(){
   var price=parseFloat(document.getElementById('fcPrice').value);
   var cost=parseFloat(document.getElementById('fcCost').value);
+  var target=parseFloat(document.getElementById('fcTarget').value);
+  if(!isNaN(cost)&&cost>0&&!isNaN(target)&&target>0&&target<100){
+    document.getElementById('fcSuggested').textContent=fmtMoney(cost/(target/100));
+  }else{
+    document.getElementById('fcSuggested').textContent='—';
+  }
   if(isNaN(price)||price<=0||isNaN(cost)||cost<0){
     document.getElementById('fcPct').textContent='—';
     document.getElementById('fcProfit').textContent='—';
@@ -129,6 +150,7 @@ function fcCalc(){
 }
 document.getElementById('fcPrice').addEventListener('input',fcCalc);
 document.getElementById('fcCost').addEventListener('input',fcCalc);
+document.getElementById('fcTarget').addEventListener('input',fcCalc);
 fcCalc();
 </script>
 <script src="motion.js"></script>
